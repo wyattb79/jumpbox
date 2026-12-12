@@ -1,5 +1,7 @@
 - name: Setup Jumpbox
   hosts: localhost
+  vars_files:
+    - vars.yml
   gather_facts: no
   tasks:
 
@@ -82,3 +84,29 @@
         name: helm
         state: present
         update_cache: yes
+
+    - name: Install @Desktop
+      dnf:
+        name: "@Desktop"
+        state: present
+
+    - name: Install xrdp
+      dnf:
+        name: xrdp
+        state: present
+
+    - name: Install xorgxrdp
+      dnf:
+        name: xorgxrdp
+        state: present
+
+    - name: Set password for RDP user
+      user:
+        name: "{{ rdp_user }}"
+        password: "{{ rdp_password | password_hash('sha512') }}"
+
+    - name: Enable and start xrdp
+      systemd:
+        name: xrdp
+        enabled: true
+        state: started

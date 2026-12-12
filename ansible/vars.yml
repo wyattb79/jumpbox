@@ -1,0 +1,3 @@
+---
+rdp_user: "{{ lookup('amazon.aws.secretsmanager_secret', 'jumpbox_rdp_user.RDP_USER', nested=true) }}"
+rdp_password: "{{ lookup('amazon.aws.secretsmanager_secret', 'jumpbox_rdp_user.RDP_PASSWORD', nested=true) }}"
