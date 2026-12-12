@@ -19,13 +19,6 @@
         owner: root
         group: root
 
-    - name: Install ansible-core and python3-boto3
-      package:
-        name:
-          - ansible-core
-          - python3-boto3
-        state: present
-
     - name: Install pip
       package:
         name: pip
