@@ -149,6 +149,14 @@ resource "aws_iam_policy" "this" {
       },
       {
         Action = [
+          "secretsmanager:GetSecretValue",
+          "secretsmanager:DescribeSecret"
+        ]
+        Effect = "Allow"
+        Resource = "*"
+      },
+      {
+        Action = [
           "s3:getObject"
         ]
         Effect = "Allow"
