@@ -64,6 +64,16 @@ resource "aws_vpc_security_group_ingress_rule" "allow_ssh" {
   ip_protocol = "tcp"
 }
 
+resource "aws_vpc_security_group_ingress_rule" "allow_xrdp" {
+  security_group_id = aws_security_group.login_from_here.id
+  description       = "Allow xrdp from my current public IP"
+  
+  cidr_ipv4   = "${chomp(data.http.my_public_ip.response_body)}/32"
+  from_port   = 3389 
+  to_port     = 3389 
+  ip_protocol = "tcp"
+}
+
 resource "aws_vpc_security_group_egress_rule" "allow-traffic-out" {
   security_group_id = aws_security_group.login_from_here.id
   cidr_ipv4 = "0.0.0.0/0"
